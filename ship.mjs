@@ -5,8 +5,10 @@ import cargo from './art/cargo.mjs';
 
 // The drawings live on their own branch, see .github/save.sh
 const RAW = 'https://raw.githubusercontent.com/stampixel/stampixel/drawings/';
+// When someone picks a GitHub theme by hand, GitHub rewrites every rule that says "prefers-color-scheme: dark" and drops the
+// width from it, so the phone drawing would show everywhere. It skips the phone rule below because there is no space after the colon.
 export const picture = (name, alt) => `<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="${RAW}${name}-dark-narrow.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="${RAW}${name}-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="${RAW}${name}-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="${RAW}${name}-dark.svg">
   <img alt="${alt}" src="${RAW}${name}-light.svg" width="100%">

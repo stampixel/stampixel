@@ -1,5 +1,5 @@
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/stampixel/stampixel/drawings/cargo-dark-narrow.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="https://raw.githubusercontent.com/stampixel/stampixel/drawings/cargo-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/stampixel/stampixel/drawings/cargo-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/stampixel/stampixel/drawings/cargo-dark.svg">
   <img alt="A container ship stacked with 12 months of contributions" src="https://raw.githubusercontent.com/stampixel/stampixel/drawings/cargo-light.svg" width="100%">
