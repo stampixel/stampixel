@@ -1,0 +1,29 @@
+# Recounts the last 12 months and redraws the profile README, every hour.
+name: redraw
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    branches: [main]
+    paths: ['art/**', 'ship.mjs', 'refresh.mjs', '.github/**']
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redraw
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Count and draw
+        run: node refresh.mjs --live
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Save what changed
+        run: bash .github/save.sh
